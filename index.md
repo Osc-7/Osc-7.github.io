@@ -16,9 +16,9 @@ author_profile: false
     </nav>
   </div>
   <div class="hero__body">
-    <p class="hero__tagline">Hi, I'm Yuxuan Liu, an undergraduate in the John Hopcroft Honors Class at SJTU. I'm currently an undergraduate researcher at <a href="https://sjtu-deng-lab.github.io/">DENG Lab</a>, working with <a href="https://thudzj.github.io/">Prof. Zhijie Deng</a> on efficient generative AI and ML systems.</p>
-    <p class="hero__focus">Currently focusing on autoregressive diffusion models and video world models.</p>
-    <p class="hero__bio">I also make music — check out <a href="{{ '/music/' | relative_url }}">Osc7's music</a>.</p>
+    <p class="hero__tagline">I'm an undergraduate in the John Hopcroft Honors Class at Shanghai Jiao Tong University, working with <a href="https://thudzj.github.io/">Prof. Zhijie Deng</a> at <a href="https://sjtu-deng-lab.github.io/">DENG Lab</a> on efficient generative AI and ML systems.</p>
+    <p class="hero__focus">My research currently centers on autoregressive diffusion models and video world models.</p>
+    <p class="hero__bio">I also make music as <a href="{{ '/music/' | relative_url }}">Osc7</a>.</p>
 
     <div class="hero-news">
       <h2 class="hero-news__title">News</h2>
