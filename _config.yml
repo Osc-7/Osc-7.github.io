@@ -16,8 +16,10 @@ locale: en-US
 title_separator: " | "
 # 你的联系邮箱
 email: "liuyx2005@sjtu.edu.cn"
-# 网站的一句话描述，会用于搜索引擎优化
-description: Personal website of Yuxuan Liu, undergraduate student at Shanghai Jiao Tong University.
+# 网站的一句话描述，会用于搜索引擎和社交分享卡片
+description: Personal website of Yuxuan Liu, an undergraduate researcher at DENG Lab, Shanghai Jiao Tong University, working on efficient generative AI and ML systems.
+# 社交分享卡片 (Open Graph) 使用的图片，放在 images/ 目录下
+og_image: "avatar.jpg"
 # 错误修正 1: 下面这行多余的模板注释已被删除。
 
 # 网站域名设置 (非常重要!)
@@ -38,13 +40,21 @@ github_username: "osc-7"
 # 个人信息 (会显示在主页左侧)
 author:
   name: "刘宇轩 (Yuxuan Liu)"
-  avatar: "https://osc-7.github.io/images/avatar.png"
+  avatar: "/images/avatar.jpg"
   bio: "Undergraduate researcher at DENG Lab, SJTU. Working on efficient generative AI and ML systems."
   location: "Shanghai, China"
   employer: "Shanghai Jiao Tong University"
   email: "liuyx2005@sjtu.edu.cn"
   github: "osc-7"
   googlescholar: "https://scholar.google.com/citations?user=jb3aUrMAAAAJ"
+
+# 结构化数据 (schema.org Person)，让搜索引擎把各平台档案关联到同一个人
+social:
+  type: Person
+  name: Yuxuan Liu
+  links:
+    - "https://github.com/osc-7"
+    - "https://scholar.google.com/citations?user=jb3aUrMAAAAJ"
 
 # 其他设置 (一般无需修改)
 # Build settings
@@ -55,17 +65,16 @@ minimal_mistakes_skin: "default" # "air", "aqua", "contrast", "dark", "dirt", "n
 breadcrumbs: true
 search: true
 
-# Exclude from processing
-# The following items will not be processed, by default. Create a custom list
-# to override the default setting.
-# exclude:
-#   - Gemfile
-#   - Gemfile.lock
-#   - node_modules
-#   - vendor/bundle/
-#   - vendor/cache/
-#   - vendor/gems/
-#   - vendor/ruby/
+# 构建时排除的内容 (不会部署到站点，但仍保留在仓库里)
+exclude:
+  - README.md
+  - CONTRIBUTING.md
+  - LICENSE
+  - Dockerfile
+  - docker-compose.yaml
+  - package.json
+  - markdown_generator
+  - scripts
 
 include:
   - _pages
@@ -105,10 +114,3 @@ plugins:
   - jekyll-include-cache
   - jekyll-feed
   - jekyll-sitemap
-
-# Analytics
-analytics:
-  provider: "google-gtag"
-  google:
-    tracking_id: "G-xxxxxxxxxx"
-    anonymize_ip: false
