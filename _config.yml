@@ -59,7 +59,8 @@ social:
 # 其他设置 (一般无需修改)
 # Build settings
 markdown: kramdown
-permalink: /:categories/:title/
+# 文章网址用文件名末尾的编号：_posts/2026-12-05-1.md → /blog/1/
+permalink: /blog/:title/
 theme: minimal-mistakes-jekyll
 minimal_mistakes_skin: "default" # "air", "aqua", "contrast", "dark", "dirt", "neon", "mint", "plum", "sunrise"
 breadcrumbs: true
