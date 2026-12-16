@@ -21,12 +21,41 @@ function availableWidth() {
   return limit - 52;
 }
 
+function isPhone() {
+  return window.innerWidth < 800;
+}
+
+function stash(item) {
+  $hlinks.prepend(item);
+}
+
+function restoreAll() {
+  while ($hlinks.children().length) {
+    var item = $hlinks.children().first();
+    if ($vlinks_persist_tail.length) item.insertBefore($vlinks_persist_tail);
+    else item.appendTo($vlinks);
+  }
+  breaks = [];
+}
+
 function updateNav() {
+
+  // Phones: never measure. Safari reports the stretched row as "fitting",
+  // which leaves the menu button off the right edge of the screen.
+  if (isPhone()) {
+    while ($vlinks.children("*:not(.persist)").length) {
+      stash($vlinks.children("*:not(.persist)").last());
+    }
+    $btn.removeClass("hidden");
+    breaks = [];
+  } else if (breaks.length === 0 && $hlinks.children().length) {
+    restoreAll();
+  }
 
   var availableSpace = availableWidth();
 
   // The visible list is overflowing the nav
-  if ($vlinks.width() > availableSpace) {
+  if (!isPhone() && $vlinks.width() > availableSpace) {
 
     while ($vlinks.width() > availableSpace && $vlinks.children("*:not(.persist)").length > 0) {
       // Record the width of the list
@@ -42,7 +71,7 @@ function updateNav() {
     }
 
     // The visible list is not overflowing
-  } else {
+  } else if (!isPhone()) {
 
     // There is space for another item in the nav
     while (breaks.length > 0 && availableSpace > breaks[breaks.length - 1]) {

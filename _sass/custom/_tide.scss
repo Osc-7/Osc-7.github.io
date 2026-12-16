@@ -68,6 +68,8 @@ h6 {
 .greedy-nav {
   background: transparent;
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
 
   .visible-links li:first-child,
   .visible-links li:first-child a {

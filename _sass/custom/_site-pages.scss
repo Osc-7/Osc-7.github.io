@@ -73,6 +73,41 @@
   display: none !important;
 }
 
+/* Phones: keep the menu button on the screen edge. Safari stretches the
+   link row past the viewport and parks the button off to the right. */
+@media (max-width: 800px) {
+  .masthead__inner-wrap,
+  .greedy-nav {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .greedy-nav > button {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    top: 0;
+    right: 0;
+    width: 2.75rem;
+    height: 100%;
+    min-height: 2.75rem;
+  }
+
+  .greedy-nav .visible-links {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    max-width: calc(100% - 2.75rem);
+    overflow: hidden;
+  }
+
+  .greedy-nav .visible-links li {
+    display: block;
+    flex: none;
+  }
+}
+
 .hero {
   display: grid;
   gap: 1.5rem;
