@@ -13,9 +13,17 @@ var $hlinks = $('#site-nav .hidden-links');
 
 var breaks = [];
 
+function availableWidth() {
+  var limit = document.documentElement.clientWidth;
+  var wrap = document.querySelector(".masthead__inner-wrap");
+  if (wrap) limit = Math.min(limit, wrap.clientWidth);
+  // Leave room for the menu button, which is hidden until something overflows.
+  return limit - 52;
+}
+
 function updateNav() {
 
-  var availableSpace = $btn.hasClass('hidden') ? $nav.width() : $nav.width() - $btn.width() - 30;
+  var availableSpace = availableWidth();
 
   // The visible list is overflowing the nav
   if ($vlinks.width() > availableSpace) {
@@ -27,7 +35,7 @@ function updateNav() {
       // Move item to the hidden list
       $vlinks.children("*:not(.persist)").last().prependTo($hlinks);
 
-      availableSpace = $btn.hasClass("hidden") ? $nav.width() : $nav.width() - $btn.width() - 30;
+      availableSpace = availableWidth();
 
       // Show the dropdown btn
       $btn.removeClass("hidden");
@@ -74,9 +82,14 @@ function updateNav() {
 $(window).on('resize', function () {
   updateNav();
 });
-screen.orientation.addEventListener("change", function () {
-  updateNav();
-});
+window.addEventListener("orientationchange", updateNav);
+var orientation = window.screen && window.screen.orientation;
+if (orientation && orientation.addEventListener) {
+  orientation.addEventListener("change", updateNav);
+}
+if (document.fonts && document.fonts.ready) {
+  document.fonts.ready.then(updateNav);
+}
 
 $btn.on('click', function () {
   $hlinks.toggleClass('hidden');
